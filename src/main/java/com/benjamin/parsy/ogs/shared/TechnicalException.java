@@ -1,0 +1,13 @@
+package com.benjamin.parsy.ogs.shared;
+
+public class TechnicalException extends Exception {
+
+    public TechnicalException(String message) {
+        super(message);
+    }
+
+    public TechnicalException(String message, Throwable cause) {
+        super(message, cause);
+    }
+
+}

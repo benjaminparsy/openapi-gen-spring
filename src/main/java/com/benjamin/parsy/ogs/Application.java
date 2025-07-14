@@ -1,4 +1,4 @@
-package com.benjamin.parsy.openapigenspring;
+package com.benjamin.parsy.ogs;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
