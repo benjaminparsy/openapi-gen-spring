@@ -1,5 +1,6 @@
 package com.benjamin.parsy.ogs.shared;
 
+import com.benjamin.parsy.ogs.shared.exception.TechnicalException;
 import org.springframework.lang.NonNull;
 
 import java.util.List;

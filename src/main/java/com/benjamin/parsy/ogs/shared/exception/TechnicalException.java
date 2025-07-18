@@ -1,4 +1,4 @@
-package com.benjamin.parsy.ogs.shared;
+package com.benjamin.parsy.ogs.shared.exception;
 
 public class TechnicalException extends Exception {
 

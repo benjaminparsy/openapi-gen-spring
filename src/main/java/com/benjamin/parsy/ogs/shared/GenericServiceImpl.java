@@ -1,5 +1,6 @@
 package com.benjamin.parsy.ogs.shared;
 
+import com.benjamin.parsy.ogs.shared.exception.TechnicalException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.lang.NonNull;
