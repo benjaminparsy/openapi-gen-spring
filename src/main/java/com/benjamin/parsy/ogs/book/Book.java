@@ -2,10 +2,7 @@ package com.benjamin.parsy.ogs.book;
 
 import com.benjamin.parsy.ogs.author.Author;
 import com.benjamin.parsy.ogs.shared.BaseEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Getter
@@ -24,13 +21,14 @@ public class Book extends BaseEntity {
     @Column(name = "genre", nullable = false)
     private String genre;
 
-    @Column(name = "publicationYear", nullable = false)
+    @Column(name = "publication_year", nullable = false)
     private int publicationYear;
 
     @Column(name = "isbn", nullable = false)
     private String isbn;
 
-    @ManyToOne(targetEntity = Author.class, optional = false)
+    @JoinColumn(name = "author_id", nullable = false)
+    @ManyToOne(optional = false)
     private Author author;
 
 }

@@ -22,7 +22,7 @@ public class Author extends BaseEntity {
     @Column(name = "nationality")
     private String nationality;
 
-    @Column(name = "birthYear")
+    @Column(name = "birth_year")
     private int birthYear;
 
 }
