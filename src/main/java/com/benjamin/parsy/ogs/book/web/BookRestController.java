@@ -2,6 +2,7 @@ package com.benjamin.parsy.ogs.book.web;
 
 import com.benjamin.parsy.ogs.book.BookService;
 import com.benjamin.parsy.ogs.error.StandardErrorResponses;
+import com.benjamin.parsy.ogs.utils.HttpUtils;
 import com.benjamin.parsy.ogs.utils.OpenApiUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -27,7 +28,7 @@ public class BookRestController {
     private final BookMapper bookMapper;
 
     @Operation(summary = "Get books", responses = {
-            @ApiResponse(responseCode = "200", description = "Get all books",
+            @ApiResponse(responseCode = HttpUtils.Status.OK, description = "Get all books",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
                             array = @ArraySchema(schema = @Schema(implementation = BookDto.class))

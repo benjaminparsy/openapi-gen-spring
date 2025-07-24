@@ -4,6 +4,7 @@ import com.benjamin.parsy.ogs.author.Author;
 import com.benjamin.parsy.ogs.author.AuthorService;
 import com.benjamin.parsy.ogs.error.StandardErrorResponses;
 import com.benjamin.parsy.ogs.shared.exception.OgsRestException;
+import com.benjamin.parsy.ogs.utils.HttpUtils;
 import com.benjamin.parsy.ogs.utils.OpenApiUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -35,7 +36,7 @@ public class AuthorRestController {
     private final AuthorMapper authorMapper;
 
     @Operation(summary = "Get authors", responses = {
-            @ApiResponse(responseCode = "200", description = "Get all authors",
+            @ApiResponse(responseCode = HttpUtils.Status.OK, description = "Get all authors",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON_VALUE,
                             array = @ArraySchema(schema = @Schema(implementation = AuthorDto.class))
@@ -50,7 +51,7 @@ public class AuthorRestController {
     }
 
     @Operation(summary = "Get author", responses = {
-            @ApiResponse(responseCode = "200", description = "Get one author",
+            @ApiResponse(responseCode = HttpUtils.Status.OK, description = "Get one author",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = AuthorDto.class)))
     })
