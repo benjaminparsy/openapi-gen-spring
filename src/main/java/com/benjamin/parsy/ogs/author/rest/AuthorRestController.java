@@ -2,10 +2,12 @@ package com.benjamin.parsy.ogs.author.rest;
 
 import com.benjamin.parsy.ogs.author.Author;
 import com.benjamin.parsy.ogs.author.AuthorService;
+import com.benjamin.parsy.ogs.error.StandardErrorResponses;
 import com.benjamin.parsy.ogs.shared.exception.OgsRestException;
 import com.benjamin.parsy.ogs.utils.OpenApiUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -34,12 +36,13 @@ public class AuthorRestController {
 
     @Operation(summary = "Get authors", responses = {
             @ApiResponse(responseCode = "200", description = "Get all authors",
-                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = AuthorDto.class))),
-            @ApiResponse(responseCode = "400", ref = "#/components/responses/" + OpenApiUtils.ErrorResponseKey.ERROR_400),
-            @ApiResponse(responseCode = "404", ref = "#/components/responses/" + OpenApiUtils.ErrorResponseKey.ERROR_404),
-            @ApiResponse(responseCode = "500", ref = "#/components/responses/" + OpenApiUtils.ErrorResponseKey.ERROR_500)
+                    content = @Content(
+                            mediaType = MediaType.APPLICATION_JSON_VALUE,
+                            array = @ArraySchema(schema = @Schema(implementation = AuthorDto.class))
+                    )
+            )
     })
+    @StandardErrorResponses
     @Tag(name = OpenApiUtils.TagKey.AUTHOR)
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<AuthorDto>> getAuthors() {
@@ -47,13 +50,11 @@ public class AuthorRestController {
     }
 
     @Operation(summary = "Get author", responses = {
-            @ApiResponse(responseCode = "200", description = "Found the author",
+            @ApiResponse(responseCode = "200", description = "Get one author",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = AuthorDto.class))),
-            @ApiResponse(responseCode = "400", ref = "#/components/responses/" + OpenApiUtils.ErrorResponseKey.ERROR_400),
-            @ApiResponse(responseCode = "404", ref = "#/components/responses/" + OpenApiUtils.ErrorResponseKey.ERROR_404),
-            @ApiResponse(responseCode = "500", ref = "#/components/responses/" + OpenApiUtils.ErrorResponseKey.ERROR_500)
+                            schema = @Schema(implementation = AuthorDto.class)))
     })
+    @StandardErrorResponses
     @Tag(name = OpenApiUtils.TagKey.AUTHOR)
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<AuthorDto> getAuthor(@Valid @NotNull @Parameter(description = "Id of author to be searched") @PathVariable Long id) {

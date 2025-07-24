@@ -37,14 +37,6 @@ public class OpenApiConfiguration {
                 .toList();
     }
 
-    private Info getInfo() {
-
-        return new Info()
-                .title(String.format("%s API", APP_NAME))
-                .version(appVersion)
-                .description(String.format("%s - API Swagger documentation", APP_NAME));
-    }
-
     private static Components addErrorComponents() {
 
         return new Components()
@@ -60,6 +52,14 @@ public class OpenApiConfiguration {
                 .content(new Content().addMediaType(org.springframework.http.MediaType.APPLICATION_JSON_VALUE,
                         new MediaType().schema(new Schema<>().$ref("#/components/schemas/ErrorDto"))));
 
+    }
+
+    private Info getInfo() {
+
+        return new Info()
+                .title(String.format("%s API", APP_NAME))
+                .version(appVersion)
+                .description(String.format("%s - API Swagger documentation", APP_NAME));
     }
 
     @Bean
