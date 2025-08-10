@@ -1,0 +1,171 @@
+openapi: 3.1.0
+info:
+  title: openapi-gen-spring API
+  description: openapi-gen-spring - OpenAPI Specification
+  version: 0.0.1-SNAPSHOT
+servers:
+  - url: http://localhost:8080
+    description: Generated server url
+tags:
+  - name: Author
+    description: The author API
+  - name: Book
+    description: The book API
+paths:
+  /book:
+    get:
+      tags:
+        - Book
+      summary: Get books
+      description: Get all books
+      operationId: getBooks
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BookDto"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+  /author:
+    get:
+      tags:
+        - Author
+      summary: Get authors
+      description: Get all authors
+      operationId: getAuthors
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AuthorDto"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+  /author/{id}:
+    get:
+      tags:
+        - Author
+      summary: Get author
+      description: Get one author
+      operationId: getAuthor
+      parameters:
+        - name: id
+          in: path
+          description: Id of author to be searched
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthorDto"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+components:
+  schemas:
+    BookDto:
+      type: object
+      description: Book
+      properties:
+        title:
+          type: string
+          description: Title of the book
+          example: Fahrenheit 451
+        genre:
+          type: string
+          description: Genre of the book
+          example: Dystopian
+        publicationYear:
+          type: integer
+          format: int32
+          description: Year of publication of the book
+          example: 1953
+        isbn:
+          type: string
+          description: ISBN of the book
+          example: 9781451673319
+    ErrorDto:
+      type: object
+      description: Error
+      properties:
+        message:
+          type: string
+          description: Error message
+          example: American
+    AuthorDto:
+      type: object
+      description: Author
+      properties:
+        name:
+          type: string
+          description: Name of the author
+          example: Marcus J. Lee
+        nationality:
+          type: string
+          description: Nationality of the author
+          example: American
+        birthYear:
+          type: integer
+          format: int32
+          description: Year of birth of the author
+          example: 1983
