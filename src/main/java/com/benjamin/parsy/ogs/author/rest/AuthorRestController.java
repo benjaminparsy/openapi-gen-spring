@@ -11,12 +11,13 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-
-import java.util.List;
 
 @Tag(name = "Author", description = "The author API")
 public interface AuthorRestController {
@@ -29,7 +30,7 @@ public interface AuthorRestController {
             @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content(schema = @Schema(implementation = ErrorDto.class)))
     })
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<List<AuthorDto>> getAuthors();
+    ResponseEntity<Page<AuthorDto>> getAuthors(@ParameterObject Pageable pageable);
 
     @Operation(summary = "Get author", description = "Get one author")
     @ApiResponses(value = {

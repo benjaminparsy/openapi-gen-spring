@@ -1,12 +1,13 @@
 package com.benjamin.parsy.ogs.book.web;
 
 import com.benjamin.parsy.ogs.book.BookService;
+import com.benjamin.parsy.ogs.utils.GenericPageMapper;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/book")
@@ -15,10 +16,11 @@ public class BookRestControllerImpl implements BookRestController {
 
     private final BookService bookService;
     private final BookMapper bookMapper;
+    private final GenericPageMapper genericPageMapper;
 
     @Override
-    public ResponseEntity<List<BookDto>> getBooks() {
-        return ResponseEntity.ok(bookMapper.toDtoList(bookService.findAll()));
+    public ResponseEntity<Page<BookDto>> getBooks(Pageable pageable) {
+        return ResponseEntity.ok(genericPageMapper.mapPage(bookService.findAll(pageable), bookMapper::toDto));
     }
 
 }

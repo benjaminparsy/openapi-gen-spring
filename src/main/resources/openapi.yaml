@@ -4,8 +4,8 @@ info:
   description: openapi-gen-spring - OpenAPI Specification
   version: 0.0.1-SNAPSHOT
 servers:
-  - url: http://localhost:8080
-    description: Generated server url
+  - url: http://localhost:49476
+    description: URL of the localhost server
 tags:
   - name: Author
     description: The author API
@@ -19,6 +19,32 @@ paths:
       summary: Get books
       description: Get all books
       operationId: getBooks
+      parameters:
+        - name: page
+          in: query
+          description: Zero-based page index (0..N)
+          required: false
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - name: size
+          in: query
+          description: The size of the page to be returned
+          required: false
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+        - name: sort
+          in: query
+          description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
       responses:
         "200":
           description: OK
@@ -53,6 +79,32 @@ paths:
       summary: Get authors
       description: Get all authors
       operationId: getAuthors
+      parameters:
+        - name: page
+          in: query
+          description: Zero-based page index (0..N)
+          required: false
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - name: size
+          in: query
+          description: The size of the page to be returned
+          required: false
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+        - name: sort
+          in: query
+          description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
       responses:
         "200":
           description: OK

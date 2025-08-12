@@ -1,6 +1,8 @@
 package com.benjamin.parsy.ogs.shared;
 
 import com.benjamin.parsy.ogs.shared.exception.TechnicalException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.lang.NonNull;
 
 import java.util.List;
@@ -12,10 +14,12 @@ public interface GenericService<I> {
 
     List<I> findAll();
 
+    Page<I> findAll(Pageable pageable);
+
     Optional<I> findById(@NonNull Long id);
 
     List<I> findAllByIdIn(@NonNull List<Long> ids);
 
-    I deleteById(@NonNull long id) throws TechnicalException;
+    I deleteById(long id) throws TechnicalException;
 
 }
