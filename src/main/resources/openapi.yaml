@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
-  title: openapi-gen-spring API
-  description: openapi-gen-spring - OpenAPI Specification
+  title: OGS API
+  description: OGS - OpenAPI Specification
   version: 0.0.1-SNAPSHOT
 servers:
-  - url: http://localhost:49476
+  - url: http://localhost:8080
     description: URL of the localhost server
 tags:
   - name: Author

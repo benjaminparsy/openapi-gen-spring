@@ -7,7 +7,7 @@
 # ---------------------------------------------------------------
 spring:
   application:
-    name: openapi-gen-spring
+    name: OGS
     version: @project.version@
   # DATASOURCE
   datasource:
@@ -25,6 +25,21 @@ spring:
     console.enabled: true
     console.path: /h2-console
 
+# ---------------------------------------------------------------
+# SPRINGDOC
+# ---------------------------------------------------------------
 springdoc:
   swagger-ui:
     path: /
+
+# ---------------------------------------------------------------
+# OAS INFORMATIONS
+# ---------------------------------------------------------------
+oas.info:
+  title: ${spring.application.name} API
+  version: ${spring.application.version}
+  description: ${spring.application.name} - OpenAPI Specification
+  servers:
+    localhost:
+      url: http://localhost:8080
+      description: URL of the localhost server
