@@ -24,6 +24,18 @@ spring:
   h2:
     console.enabled: true
     console.path: /h2-console
+  # CACHE
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=15m
+  # TASK EXECUTOR
+  task:
+    execution:
+      pool:
+        core-size: 3
+        max-size: 6
+        queue-capacity: 50
 
 # ---------------------------------------------------------------
 # SPRINGDOC
