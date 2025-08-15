@@ -1,4 +1,4 @@
-package com.benjamin.parsy.ogs.book.web;
+package com.benjamin.parsy.ogs.book.rest;
 
 import com.benjamin.parsy.ogs.book.Book;
 import org.mapstruct.Mapper;

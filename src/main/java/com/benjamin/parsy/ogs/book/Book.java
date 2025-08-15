@@ -1,7 +1,7 @@
 package com.benjamin.parsy.ogs.book;
 
 import com.benjamin.parsy.ogs.author.Author;
-import com.benjamin.parsy.ogs.shared.BaseEntity;
+import com.benjamin.parsy.ogs.shared.service.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 

@@ -1,7 +1,7 @@
-package com.benjamin.parsy.ogs.book.web;
+package com.benjamin.parsy.ogs.book.rest;
 
 import com.benjamin.parsy.ogs.book.BookService;
-import com.benjamin.parsy.ogs.utils.GenericPageMapper;
+import com.benjamin.parsy.ogs.shared.service.GenericPageMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

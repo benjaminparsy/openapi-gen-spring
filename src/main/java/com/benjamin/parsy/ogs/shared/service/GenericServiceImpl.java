@@ -1,4 +1,4 @@
-package com.benjamin.parsy.ogs.shared;
+package com.benjamin.parsy.ogs.shared.service;
 
 import com.benjamin.parsy.ogs.shared.exception.TechnicalException;
 import lombok.RequiredArgsConstructor;

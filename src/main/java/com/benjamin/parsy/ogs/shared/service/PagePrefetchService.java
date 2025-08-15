@@ -1,6 +1,6 @@
 package com.benjamin.parsy.ogs.shared.service;
 
-import com.benjamin.parsy.ogs.utils.CacheKeyUtils;
+import com.benjamin.parsy.ogs.shared.utils.CacheKeyUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.Cache;

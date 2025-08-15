@@ -1,8 +1,8 @@
 package com.benjamin.parsy.ogs.book;
 
-import com.benjamin.parsy.ogs.shared.GenericServiceImpl;
+import com.benjamin.parsy.ogs.shared.service.GenericServiceImpl;
 import com.benjamin.parsy.ogs.shared.service.PagePrefetchService;
-import com.benjamin.parsy.ogs.utils.CacheKeyUtils;
+import com.benjamin.parsy.ogs.shared.utils.CacheKeyUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
@@ -27,7 +27,7 @@ public class BookServiceImpl extends GenericServiceImpl<Book> implements BookSer
 
     @Cacheable(
             value = CacheKeyUtils.BOOK_PAGES_KEY,
-            key = "T(com.benjamin.parsy.ogs.utils.CacheKeyUtils).buildPageKey(#pageable.pageNumber, #pageable.pageSize, #pageable.sort)"
+            key = "T(com.benjamin.parsy.ogs.shared.utils.CacheKeyUtils).buildPageKey(#pageable.pageNumber, #pageable.pageSize, #pageable.sort)"
     )
     @Override
     public Page<Book> findAll(@NonNull Pageable pageable) {

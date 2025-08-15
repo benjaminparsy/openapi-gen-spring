@@ -1,6 +1,6 @@
 package com.benjamin.parsy.ogs.author;
 
-import com.benjamin.parsy.ogs.shared.GenericServiceImpl;
+import com.benjamin.parsy.ogs.shared.service.GenericServiceImpl;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 

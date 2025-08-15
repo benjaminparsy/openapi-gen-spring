@@ -1,4 +1,4 @@
-package com.benjamin.parsy.ogs.shared;
+package com.benjamin.parsy.ogs.shared.service;
 
 import jakarta.persistence.*;
 import lombok.Data;

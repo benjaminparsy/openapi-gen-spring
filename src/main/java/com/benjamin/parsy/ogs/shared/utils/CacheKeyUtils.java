@@ -1,4 +1,4 @@
-package com.benjamin.parsy.ogs.utils;
+package com.benjamin.parsy.ogs.shared.utils;
 
 import org.springframework.data.domain.Sort;
 

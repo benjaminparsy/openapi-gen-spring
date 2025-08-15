@@ -3,7 +3,7 @@ package com.benjamin.parsy.ogs.author.rest;
 import com.benjamin.parsy.ogs.author.Author;
 import com.benjamin.parsy.ogs.author.AuthorService;
 import com.benjamin.parsy.ogs.shared.exception.OgsRestException;
-import com.benjamin.parsy.ogs.utils.GenericPageMapper;
+import com.benjamin.parsy.ogs.shared.service.GenericPageMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

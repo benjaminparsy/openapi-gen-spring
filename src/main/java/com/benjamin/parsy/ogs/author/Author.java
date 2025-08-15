@@ -1,6 +1,6 @@
 package com.benjamin.parsy.ogs.author;
 
-import com.benjamin.parsy.ogs.shared.BaseEntity;
+import com.benjamin.parsy.ogs.shared.service.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
