@@ -43,6 +43,16 @@ spring:
 springdoc:
   swagger-ui:
     path: /
+  show-actuator: true
+
+# ---------------------------------------------------------------
+# MONITORING
+# ---------------------------------------------------------------
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
 
 # ---------------------------------------------------------------
 # OAS INFORMATIONS
