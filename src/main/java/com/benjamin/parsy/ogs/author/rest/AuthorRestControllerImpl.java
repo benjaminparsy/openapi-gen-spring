@@ -24,12 +24,12 @@ public class AuthorRestControllerImpl implements AuthorRestController {
     private final GenericPageMapper genericPageMapper;
 
     @Override
-    public ResponseEntity<Page<AuthorDto>> getAuthors(Pageable pageable) {
+    public ResponseEntity<Page<AuthorResponseDto>> getAuthors(Pageable pageable) {
         return ResponseEntity.ok(genericPageMapper.mapPage(authorService.findAll(pageable), authorMapper::toDto));
     }
 
     @Override
-    public ResponseEntity<AuthorDto> getAuthor(Long id) {
+    public ResponseEntity<AuthorResponseDto> getAuthor(Long id) {
 
         Optional<Author> optionalAuthor = authorService.findById(id);
 
@@ -38,6 +38,15 @@ public class AuthorRestControllerImpl implements AuthorRestController {
         }
 
         return ResponseEntity.ok(authorMapper.toDto(optionalAuthor.get()));
+    }
+
+    @Override
+    public ResponseEntity<AuthorResponseDto> createAuthor(AuthorRequestDto authorRequestDto) {
+
+        Author author = authorMapper.toEntity(authorRequestDto);
+        author = authorService.save(author);
+
+        return ResponseEntity.ok(authorMapper.toDto(author));
     }
 
 }
